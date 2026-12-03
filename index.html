@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Clock</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 100px;
+      overflow: hidden; 
+      background:black;
+    }
+
+    #clock {
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+   
+    #hour, #minutes {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15vw; 
+      pointer-events: none;
+    }
+
+    #hour img, #minutes img {
+      width: 100%;
+      height: auto;
+      display: none; 
+    }
+
+
+    #hour img.active, #minutes img.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="hour">
+    <div class="first"><img src="images/Untitled_Artwork (1).png" alt="Image"></div>
+    <div class="second"><img src="images/Untitled_Artwork (2).png" alt="Image"></div>
+    <div class="third"><img src="images/Untitled_Artwork (9).png" alt="Image"></div>
+    <div class="fourth"><img src="images/Untitled_Artwork (10).png" alt="Image"></div>
+    <div class="fifth"><img src="images/Untitled_Artwork (11).png" alt="Image"></div>
+    <div class="sixth"><img src="images/Untitled_Artwork (12).png" alt="Image"></div>
+    <div class="seventh"><img src="images/Untitled_Artwork (13).png" alt="Image"></div>
+    <div class="eighth"><img src="images/Untitled_Artwork (14).png" alt="Image"></div>
+    <div class="ninth"><img src="images/Untitled_Artwork (15).png" alt="Image"></div>
+    <div class="tenth"><img src="images/Untitled_Artwork (16).png" alt="Image"></div>
+    <div class="eleventh"><img src="images/Untitled_Artwork (17).png" alt="Image"></div>
+    <div class="twelfth"><img src="images/Untitled_Artwork (18).png" alt="Image"></div>
+  </div>
+
+  <div id="clock"></div>
+
+  <div id="minutes">
+    <div class="first"><img src="images/Untitled_Artwork (1) copy.png" alt="Image"></div>
+    <div class="second"><img src="images/Untitled_Artwork (2) copy.png" alt="Image"></div>
+    <div class="third"><img src="images/Untitled_Artwork (9) copy.png" alt="Image"></div>
+    <div class="fourth"><img src="images/Untitled_Artwork (10) copy.png" alt="Image"></div>
+    <div class="fifth"><img src="images/Untitled_Artwork (11) copy.png" alt="Image"></div>
+    <div class="sixth"><img src="images/Untitled_Artwork (12) copy.png" alt="Image"></div>
+    <div class="seventh"><img src="images/Untitled_Artwork (13) copy.png" alt="Image"></div>
+    <div class="eighth"><img src="images/Untitled_Artwork (14) copy.png" alt="Image"></div>
+    <div class="ninth"><img src="images/Untitled_Artwork (15) copy.png" alt="Image"></div>
+    <div class="tenth"><img src="images/Untitled_Artwork (16) copy.png" alt="Image"></div>
+    <div class="eleventh"><img src="images/Untitled_Artwork (17) copy.png" alt="Image"></div>
+    <div class="twelfth"><img src="images/Untitled_Artwork (18) copy.png" alt="Image"></div>
+  </div>
+
+  <script>
+    const clock = document.getElementById('clock');
+    const hourContainer = document.getElementById('hour');
+    const minuteContainer = document.getElementById('minutes');
+    const hourImages = document.querySelectorAll('#hour imgages');
+    const minuteImages = document.querySelectorAll('#minutes imgages');
+
+    function update() {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      const ms = now.getMilliseconds();
+
+      // Update Clock Text 
+      const pad = (n) => String(n).padStart(2, '0');
+      clock.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+
+
+      const minuteProgress = (seconds + ms / 1000) / 60;
+
+
+      const hourProgress = (minutes + minuteProgress) / 60;
+
+ 
+      const hourIndex = Math.floor(hourProgress * 12);
+      const minuteIndex = Math.floor(minuteProgress * 12);
+
+      hourImages.forEach((imgages, i) => imgages.classList.toggle('active', i === hourIndex));
+      minuteImages.forEach((images, i) => images.classList.toggle('active', i === minuteIndex));
+
+      // 1. Move Hour Container: Absolute Left (0%) -> Center Clock (~35vw)
+      // Subtracting container width stops the right edge of the image at the clock
+      const clockRect = clock.getBoundingClientRect();
+      const hourTargetX = clockRect.left - hourContainer.offsetWidth;
+      hourContainer.style.left = `${hourProgress * hourTargetX}px`;
+
+      // 2. Move Minute Container: Absolute Right (0px from right) -> Right edge of Clock
+      const minuteTargetX = window.innerWidth - clockRect.right - minuteContainer.offsetWidth;
+      minuteContainer.style.right = `${minuteProgress * minuteTargetX}px`;
+
+      requestAnimationFrame(update);
+    }
+
+
+    requestAnimationFrame(update);
+  </script>
+</body>
+</html>
