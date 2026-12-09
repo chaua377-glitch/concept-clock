@@ -17,23 +17,33 @@
     }
 
     #clock {
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.8);
+      z-index:1;
+      background:rgb(182, 179, 179);
       padding: 10px 20px;
       border-radius: 10px;
     }
 
    
-    #hour, #minutes {
+    #hour{
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
       width: 15vw; 
       pointer-events: none;
     }
+    
+    #minutes{
+      position: fixed;
+  
+      transform: translateY(-50%);
+      transform: scaleX(-1);
+      width: 15vw; 
+      pointer-events: none;
+      
+    }
 
     #hour img, #minutes img {
-      width: 100%;
+      width: 800px;
       height: auto;
       display: none; 
     }
@@ -82,8 +92,8 @@
     const clock = document.getElementById('clock');
     const hourContainer = document.getElementById('hour');
     const minuteContainer = document.getElementById('minutes');
-    const hourImages = document.querySelectorAll('#hour imgages');
-    const minuteImages = document.querySelectorAll('#minutes imgages');
+    const hourImages = document.querySelectorAll('#hour img');
+    const minuteImages = document.querySelectorAll('#minutes img');
 
     function update() {
       const now = new Date();
@@ -105,15 +115,17 @@
  
       const hourIndex = Math.floor(hourProgress * 12);
       const minuteIndex = Math.floor(minuteProgress * 12);
+      
 
-      hourImages.forEach((imgages, i) => imgages.classList.toggle('active', i === hourIndex));
-      minuteImages.forEach((images, i) => images.classList.toggle('active', i === minuteIndex));
+      hourImages.forEach((img, i) => img.classList.toggle('active', i === hourIndex));
+      minuteImages.forEach((img, i) => img.classList.toggle('active', i === minuteIndex));
 
       // 1. Move Hour Container: Absolute Left (0%) -> Center Clock (~35vw)
       // Subtracting container width stops the right edge of the image at the clock
       const clockRect = clock.getBoundingClientRect();
       const hourTargetX = clockRect.left - hourContainer.offsetWidth;
-      hourContainer.style.left = `${hourProgress * hourTargetX}px`;
+      hourContainer.style.left = `${hourProgress * hourTargetX * 0.7}px`;
+      
 
       // 2. Move Minute Container: Absolute Right (0px from right) -> Right edge of Clock
       const minuteTargetX = window.innerWidth - clockRect.right - minuteContainer.offsetWidth;
